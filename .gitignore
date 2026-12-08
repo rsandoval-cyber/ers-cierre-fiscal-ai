@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+*.so
+.env
+.venv
+venv/
+env/
+
+# Datos de empresas (NUNCA al repo)
+_Cierre_Salidas/
+*.xlsx~
+*.docx~
+
+# Archivos de trabajo temporales
+_trabajo/
+*.tmp
+*.log
+
+# Node / webapp
+webapp/node_modules/
+webapp/.env
+webapp/.env.local
+webapp/dist/
+webapp/.cache/
+
+# PHP
+webapp/vendor/
+webapp/config/db.php
+webapp/config/api_keys.php
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp

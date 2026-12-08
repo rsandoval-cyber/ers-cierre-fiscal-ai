@@ -1,0 +1,602 @@
+{
+ "version": "1",
+ "fuente": "Reglas por código y por nombre de cuenta del módulo 8 del curso (método). Editables: cambie una tarea, un cargo o un plazo aquí, no en el código.",
+ "nota_puc": "Nombres de clase y de grupo según el Plan Único de Cuentas (Decreto 2650 de 1993) [POR VERIFICAR] contra el plan de cuentas de cada empresa.",
+ "clases": {
+  "1": "Activo",
+  "2": "Pasivo",
+  "3": "Patrimonio",
+  "4": "Ingresos",
+  "5": "Gastos",
+  "6": "Costos de ventas",
+  "7": "Costos de producción o de operación",
+  "8": "Cuentas de orden deudoras",
+  "9": "Cuentas de orden acreedoras"
+ },
+ "grupos": {
+  "11": "Disponible",
+  "12": "Inversiones",
+  "13": "Deudores",
+  "14": "Inventarios",
+  "15": "Propiedades, planta y equipo",
+  "16": "Intangibles",
+  "17": "Diferidos",
+  "18": "Otros activos",
+  "19": "Valorizaciones",
+  "21": "Obligaciones financieras",
+  "22": "Proveedores",
+  "23": "Cuentas por pagar",
+  "24": "Impuestos, gravámenes y tasas",
+  "25": "Obligaciones laborales",
+  "26": "Pasivos estimados y provisiones",
+  "27": "Diferidos",
+  "28": "Otros pasivos",
+  "29": "Bonos y papeles comerciales",
+  "31": "Capital social",
+  "32": "Superávit de capital",
+  "33": "Reservas",
+  "34": "Revalorización del patrimonio",
+  "35": "Dividendos o participaciones decretados",
+  "36": "Resultados del ejercicio",
+  "37": "Resultados de ejercicios anteriores",
+  "38": "Superávit por valorizaciones",
+  "41": "Ingresos operacionales",
+  "42": "Ingresos no operacionales",
+  "47": "Ajustes por inflación",
+  "51": "Gastos de administración",
+  "52": "Gastos de ventas",
+  "53": "Gastos no operacionales",
+  "54": "Impuesto de renta y complementarios",
+  "59": "Ganancias y pérdidas",
+  "61": "Costo de ventas y de prestación de servicios",
+  "62": "Compras",
+  "71": "Materia prima",
+  "72": "Mano de obra directa",
+  "73": "Costos indirectos",
+  "74": "Contratos de servicios"
+ },
+ "reglas_nombre": [
+  {
+   "prefijo": "1",
+   "contiene": "puente",
+   "tarea": "Dejar en cero: identificar y trasladar cada partida a su cuenta",
+   "agentes": [
+    "P2"
+   ],
+   "cargo": "Contador general",
+   "plazo": 5
+  },
+  {
+   "prefijo": "1",
+   "contiene": "transitori",
+   "tarea": "Dejar en cero: identificar y trasladar cada partida a su cuenta",
+   "agentes": [
+    "P2"
+   ],
+   "cargo": "Contador general",
+   "plazo": 5
+  },
+  {
+   "prefijo": "2",
+   "contiene": "por identificar",
+   "tarea": "Identificar cada consignación y aplicarla a su cliente",
+   "agentes": [
+    "P2"
+   ],
+   "cargo": "Tesorero",
+   "plazo": 5
+  },
+  {
+   "prefijo": "13",
+   "contiene": "vinculad",
+   "tarea": "Confirmar el saldo con el vinculado: abonos del año, intereses y deterioro individual",
+   "agentes": [
+    "P2",
+    "P5"
+   ],
+   "cargo": "Contador general",
+   "plazo": 10
+  },
+  {
+   "prefijo": "13",
+   "contiene": "socio",
+   "tarea": "Confirmar el saldo con el socio: abonos del año e intereses",
+   "agentes": [
+    "P2"
+   ],
+   "cargo": "Contador general",
+   "plazo": 10
+  },
+  {
+   "prefijo": "13",
+   "contiene": "trabajador",
+   "tarea": "Cruzar los préstamos a trabajadores con los descuentos de nómina",
+   "agentes": [
+    "P7"
+   ],
+   "cargo": "Coordinador de nómina",
+   "plazo": 5
+  }
+ ],
+ "reglas_codigo": [
+  {
+   "prefijo": "1",
+   "tarea": "Verificar el soporte del saldo",
+   "agentes": [],
+   "cargo": "Contador general",
+   "plazo": 10
+  },
+  {
+   "prefijo": "11",
+   "tarea": "Cuadrar el saldo con su soporte",
+   "agentes": [],
+   "cargo": "Tesorero",
+   "plazo": 5
+  },
+  {
+   "prefijo": "1105",
+   "tarea": "Arquear la caja general y las cajas menores y cuadrar con el libro",
+   "agentes": [],
+   "cargo": "Tesorero",
+   "plazo": 2
+  },
+  {
+   "prefijo": "1110",
+   "tarea": "Conciliar con el extracto bancario del mes",
+   "agentes": [
+    "BANCOS"
+   ],
+   "cargo": "Tesorero",
+   "plazo": 5
+  },
+  {
+   "prefijo": "1115",
+   "tarea": "Conciliar con el extracto bancario del mes",
+   "agentes": [
+    "BANCOS"
+   ],
+   "cargo": "Tesorero",
+   "plazo": 5
+  },
+  {
+   "prefijo": "1120",
+   "tarea": "Conciliar con el extracto bancario del mes",
+   "agentes": [
+    "BANCOS"
+   ],
+   "cargo": "Tesorero",
+   "plazo": 5
+  },
+  {
+   "prefijo": "1125",
+   "tarea": "Conciliar con el extracto del fondo",
+   "agentes": [
+    "BANCOS"
+   ],
+   "cargo": "Tesorero",
+   "plazo": 5
+  },
+  {
+   "prefijo": "12",
+   "tarea": "Cuadrar con los certificados y medir la inversión al cierre",
+   "agentes": [],
+   "cargo": "Tesorero",
+   "plazo": 10
+  },
+  {
+   "prefijo": "13",
+   "tarea": "Depurar y confirmar el saldo con el tercero",
+   "agentes": [
+    "P2"
+   ],
+   "cargo": "Contador general",
+   "plazo": 10
+  },
+  {
+   "prefijo": "1305",
+   "tarea": "Calcular el deterioro por edades y circularizar los saldos mayores",
+   "agentes": [
+    "P5",
+    "P4"
+   ],
+   "cargo": "Jefe de cartera",
+   "plazo": 10
+  },
+  {
+   "prefijo": "1320",
+   "tarea": "Confirmar el saldo con el vinculado: abonos del año e intereses",
+   "agentes": [
+    "P2"
+   ],
+   "cargo": "Contador general",
+   "plazo": 10
+  },
+  {
+   "prefijo": "1323",
+   "tarea": "Confirmar el saldo con el director o administrador",
+   "agentes": [
+    "P2"
+   ],
+   "cargo": "Contador general",
+   "plazo": 10
+  },
+  {
+   "prefijo": "1325",
+   "tarea": "Confirmar el saldo con el socio: abonos del año e intereses",
+   "agentes": [
+    "P2"
+   ],
+   "cargo": "Contador general",
+   "plazo": 10
+  },
+  {
+   "prefijo": "1330",
+   "tarea": "Legalizar los anticipos y cruzarlos con lo que se le debe al mismo proveedor",
+   "agentes": [
+    "P2"
+   ],
+   "cargo": "Jefe de compras",
+   "plazo": 10
+  },
+  {
+   "prefijo": "1355",
+   "tarea": "Cruzar anticipos y retenciones con certificados y declaraciones",
+   "agentes": [
+    "P10"
+   ],
+   "cargo": "Analista de impuestos",
+   "plazo": 10
+  },
+  {
+   "prefijo": "1399",
+   "tarea": "Comparar con el deterioro calculado y ajustar la diferencia",
+   "agentes": [
+    "P5"
+   ],
+   "cargo": "Jefe de cartera",
+   "plazo": 10
+  },
+  {
+   "prefijo": "14",
+   "tarea": "Conteo físico, costo y valor neto realizable",
+   "agentes": [
+    "P6"
+   ],
+   "cargo": "Jefe de bodega e inventarios",
+   "plazo": 7
+  },
+  {
+   "prefijo": "1499",
+   "tarea": "Comparar con el deterioro calculado (valor neto realizable) y ajustar la diferencia",
+   "agentes": [
+    "P6"
+   ],
+   "cargo": "Jefe de costos",
+   "plazo": 7
+  },
+  {
+   "prefijo": "15",
+   "tarea": "Verificar existencia, depreciación y vida útil frente a la política",
+   "agentes": [
+    "P8"
+   ],
+   "cargo": "Contador general",
+   "plazo": 12
+  },
+  {
+   "prefijo": "1504",
+   "tarea": "Verificar que el terreno no se deprecie y que esté separado de la construcción",
+   "agentes": [
+    "P8"
+   ],
+   "cargo": "Contador general",
+   "plazo": 12
+  },
+  {
+   "prefijo": "1592",
+   "tarea": "Recalcular la depreciación acumulada con la política",
+   "agentes": [
+    "P8"
+   ],
+   "cargo": "Contador general",
+   "plazo": 12
+  },
+  {
+   "prefijo": "1599",
+   "tarea": "Revisar indicios de deterioro (activos ociosos o dañados)",
+   "agentes": [
+    "P8"
+   ],
+   "cargo": "Director financiero",
+   "plazo": 12
+  },
+  {
+   "prefijo": "16",
+   "tarea": "Revisar la amortización y el soporte del intangible",
+   "agentes": [
+    "P8"
+   ],
+   "cargo": "Contador general",
+   "plazo": 12
+  },
+  {
+   "prefijo": "17",
+   "tarea": "Amortizar lo pagado por anticipado y retirar lo que ya no es activo",
+   "agentes": [
+    "P3"
+   ],
+   "cargo": "Contador general",
+   "plazo": 7
+  },
+  {
+   "prefijo": "2",
+   "tarea": "Verificar el soporte del saldo",
+   "agentes": [],
+   "cargo": "Contador general",
+   "plazo": 10
+  },
+  {
+   "prefijo": "21",
+   "tarea": "Cuadrar con el certificado del banco, causar intereses y revisar las condiciones del crédito",
+   "agentes": [
+    "P9"
+   ],
+   "cargo": "Tesorero",
+   "plazo": 5
+  },
+  {
+   "prefijo": "22",
+   "tarea": "Depurar proveedores y circularizar los saldos mayores",
+   "agentes": [
+    "P2",
+    "P4"
+   ],
+   "cargo": "Jefe de compras",
+   "plazo": 10
+  },
+  {
+   "prefijo": "23",
+   "tarea": "Depurar las cuentas por pagar",
+   "agentes": [
+    "P2"
+   ],
+   "cargo": "Contador general",
+   "plazo": 10
+  },
+  {
+   "prefijo": "2335",
+   "tarea": "Causar lo recibido y no facturado y depurar el saldo",
+   "agentes": [
+    "P3"
+   ],
+   "cargo": "Contador general",
+   "plazo": 10
+  },
+  {
+   "prefijo": "2365",
+   "tarea": "Cuadrar con la declaración de retención en la fuente",
+   "agentes": [
+    "P10"
+   ],
+   "cargo": "Analista de impuestos",
+   "plazo": 8
+  },
+  {
+   "prefijo": "2367",
+   "tarea": "Cuadrar con la declaración de IVA (retenciones de IVA)",
+   "agentes": [
+    "P10"
+   ],
+   "cargo": "Analista de impuestos",
+   "plazo": 8
+  },
+  {
+   "prefijo": "2368",
+   "tarea": "Cuadrar con la declaración de ICA (retenciones de ICA)",
+   "agentes": [
+    "P10"
+   ],
+   "cargo": "Analista de impuestos",
+   "plazo": 8
+  },
+  {
+   "prefijo": "2370",
+   "tarea": "Cuadrar los aportes con la planilla PILA",
+   "agentes": [
+    "P7"
+   ],
+   "cargo": "Coordinador de nómina",
+   "plazo": 5
+  },
+  {
+   "prefijo": "24",
+   "tarea": "Cuadrar con las declaraciones del período",
+   "agentes": [
+    "P10"
+   ],
+   "cargo": "Analista de impuestos",
+   "plazo": 8
+  },
+  {
+   "prefijo": "2404",
+   "tarea": "Calcular la renta corriente y el impuesto diferido",
+   "agentes": [
+    "P10"
+   ],
+   "cargo": "Analista de impuestos",
+   "plazo": 10
+  },
+  {
+   "prefijo": "2408",
+   "tarea": "Cuadrar el IVA con las declaraciones y la facturación electrónica",
+   "agentes": [
+    "P10"
+   ],
+   "cargo": "Analista de impuestos",
+   "plazo": 8
+  },
+  {
+   "prefijo": "2412",
+   "tarea": "Cuadrar el ICA con la declaración",
+   "agentes": [
+    "P10"
+   ],
+   "cargo": "Analista de impuestos",
+   "plazo": 8
+  },
+  {
+   "prefijo": "25",
+   "tarea": "Recalcular las prestaciones por empleado",
+   "agentes": [
+    "P7"
+   ],
+   "cargo": "Coordinador de nómina",
+   "plazo": 5
+  },
+  {
+   "prefijo": "26",
+   "tarea": "Evaluar la provisión con el concepto escrito del abogado",
+   "agentes": [
+    "P8"
+   ],
+   "cargo": "Director financiero",
+   "plazo": 12
+  },
+  {
+   "prefijo": "27",
+   "tarea": "Reconocer el ingreso diferido que ya se devengó",
+   "agentes": [
+    "P3"
+   ],
+   "cargo": "Contador general",
+   "plazo": 10
+  },
+  {
+   "prefijo": "28",
+   "tarea": "Depurar anticipos recibidos y partidas por identificar",
+   "agentes": [
+    "P2"
+   ],
+   "cargo": "Contador general",
+   "plazo": 10
+  },
+  {
+   "prefijo": "3",
+   "tarea": "Cuadrar el movimiento del patrimonio",
+   "agentes": [
+    "P9"
+   ],
+   "cargo": "Contador general",
+   "plazo": 20
+  },
+  {
+   "prefijo": "31",
+   "tarea": "Cuadrar con el certificado de existencia y el libro de accionistas",
+   "agentes": [
+    "P9"
+   ],
+   "cargo": "Contador general",
+   "plazo": 20
+  },
+  {
+   "prefijo": "33",
+   "tarea": "Verificar la apropiación de reservas según el acta",
+   "agentes": [
+    "P9"
+   ],
+   "cargo": "Contador general",
+   "plazo": 20
+  },
+  {
+   "prefijo": "36",
+   "tarea": "Cerrar el resultado del ejercicio después de los ajustes",
+   "agentes": [
+    "P9"
+   ],
+   "cargo": "Contador general",
+   "plazo": 20
+  },
+  {
+   "prefijo": "37",
+   "tarea": "Cuadrar con el acta de distribución de utilidades",
+   "agentes": [
+    "P9"
+   ],
+   "cargo": "Contador general",
+   "plazo": 20
+  },
+  {
+   "prefijo": "4",
+   "tarea": "Revisar la causación y el corte de los ingresos",
+   "agentes": [
+    "P3"
+   ],
+   "cargo": "Contador general",
+   "plazo": 7
+  },
+  {
+   "prefijo": "41",
+   "tarea": "Revisar el corte de ventas y las devoluciones posteriores al cierre",
+   "agentes": [
+    "P3",
+    "P10"
+   ],
+   "cargo": "Contador general",
+   "plazo": 7
+  },
+  {
+   "prefijo": "42",
+   "tarea": "Revisar el soporte y la causación de los otros ingresos",
+   "agentes": [
+    "P3"
+   ],
+   "cargo": "Contador general",
+   "plazo": 7
+  },
+  {
+   "prefijo": "5",
+   "tarea": "Revisar que los gastos estén causados todos los meses",
+   "agentes": [
+    "P3"
+   ],
+   "cargo": "Contador general",
+   "plazo": 7
+  },
+  {
+   "prefijo": "53",
+   "tarea": "Revisar intereses, diferencia en cambio y gastos extraordinarios",
+   "agentes": [
+    "P3"
+   ],
+   "cargo": "Contador general",
+   "plazo": 7
+  },
+  {
+   "prefijo": "54",
+   "tarea": "Calcular el gasto de renta corriente y diferido",
+   "agentes": [
+    "P10"
+   ],
+   "cargo": "Analista de impuestos",
+   "plazo": 10
+  },
+  {
+   "prefijo": "6",
+   "tarea": "Cuadrar el costo de ventas con el movimiento del inventario",
+   "agentes": [
+    "P6"
+   ],
+   "cargo": "Jefe de costos",
+   "plazo": 7
+  },
+  {
+   "prefijo": "7",
+   "tarea": "Cuadrar el costo de producción con la capacidad normal",
+   "agentes": [
+    "P6"
+   ],
+   "cargo": "Jefe de costos",
+   "plazo": 7
+  }
+ ]
+}

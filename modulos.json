@@ -1,0 +1,1158 @@
+{
+ "version": "1.0",
+ "disclaimer": "Preparado con asistencia de inteligencia artificial. Requiere revisión y aprobación del Contador Público.",
+ "estados_hallazgo": [
+  "PROPUESTO",
+  "PRESUNTA",
+  "CONCILIACIÓN FISCAL"
+ ],
+ "columnas_hallazgo": [
+  "id_hallazgo",
+  "nit",
+  "empresa",
+  "ref_papel",
+  "cuenta",
+  "tercero",
+  "descripcion",
+  "valor",
+  "norma",
+  "prioridad",
+  "asiento_propuesto",
+  "estado",
+  "responsable",
+  "fecha_limite"
+ ],
+ "columnas_asiento": [
+  "id_hallazgo",
+  "ref_papel",
+  "Débito",
+  "Crédito",
+  "Tercero",
+  "Valor",
+  "Nota",
+  "Estado"
+ ],
+ "tipos": {
+  "balance_prueba_terceros": "Balance de prueba por tercero (saldo inicial, débitos, créditos y saldo final)",
+  "balance_ajustado": "Balance de prueba por tercero ajustado (con asientos propuestos)",
+  "estado_resultados_mensual": "Estado de resultados por meses (doce columnas del año)",
+  "estados_financieros": "Estados financieros del año y del año anterior",
+  "cartera_edades": "Cartera de clientes por edades",
+  "cxp_proveedores": "Saldos de proveedores / cuentas por pagar por edades",
+  "directorio_terceros": "Directorio de terceros (NIT, razón social, correo)",
+  "notas_credito_posteriores": "Notas crédito posteriores al corte",
+  "respuestas_circularizacion": "Respuestas de los terceros a la circularización",
+  "pagos_cobros_posteriores": "Recibos de caja y comprobantes de egreso posteriores al corte",
+  "inventario_valorizado": "Inventario valorizado por referencia (con conteo, capacidad y mermas)",
+  "nomina_acumulado_empleado": "Nómina: acumulado del año por empleado",
+  "nomina_libro": "Nómina: libro de nómina de diciembre con deducciones",
+  "nomina_consolidado_prestaciones": "Nómina: consolidado de prestaciones sociales al corte",
+  "registro_ppye": "Registro de propiedades, planta y equipo (activos fijos)",
+  "relacion_procesos": "Relación de procesos, reclamaciones y estimaciones (gerencia y abogados)",
+  "hechos_posteriores_relacion": "Relación de hechos ocurridos después del corte",
+  "matriz_hallazgos": "Matriz de hallazgos del cierre (la genera el pipeline)",
+  "libro_bancos": "Libro de bancos / auxiliar de bancos del mes",
+  "extracto_bancario": "Extracto bancario del mes",
+  "fe_emitidos": "Facturación electrónica emitida (exporte DIAN / Cotejo u otro)",
+  "fe_recibidos": "Facturación electrónica recibida (exporte DIAN / Cotejo u otro)",
+  "fe_riesgo_fiscal": "Papel de riesgo fiscal de la facturación electrónica del año",
+  "fe_hoja_trabajo_iva": "Hoja de trabajo del IVA armada con la facturación electrónica",
+  "declaracion_iva_300": "Declaración de IVA (formulario 300) presentada",
+  "auxiliar_contable": "Auxiliar contable del período (ingresos, compras, costos y gastos)",
+  "auxiliar_caja_general": "Movimiento auxiliar de la caja general del año",
+  "comprobantes_detallados": "Comprobantes detallados del año (inventarios, costos y gastos)",
+  "politica_cxc_deterioro": "Política contable de cuentas por cobrar y deterioro",
+  "politica_inventarios": "Política contable de inventarios",
+  "politica_beneficios_empleados": "Política contable de beneficios a empleados",
+  "politica_ppye": "Política contable de propiedades, planta y equipo",
+  "politica_provisiones": "Política contable de provisiones y contingencias",
+  "politica_hechos_posteriores": "Política de hechos posteriores y negocio en marcha",
+  "politica_ingresos": "Política contable de ingresos y corte",
+  "politica_efectivo_bancos": "Política contable de efectivo y bancos",
+  "politica_cxp": "Política contable de cuentas por pagar",
+  "politica_partes_relacionadas": "Política contable de partes relacionadas",
+  "manual_politicas": "Manual de políticas contables (varios capítulos en un solo documento)",
+  "ficha_empresa": "Ficha de la empresa (datos generales, accionistas, régimen, gerencia)",
+  "certificado_existencia": "Certificado de existencia y representación legal",
+  "rut": "RUT (Registro Único Tributario)",
+  "acta_asamblea": "Acta de asamblea o junta de socios",
+  "declaracion_renta": "Declaración de renta o resumen de la última declaración",
+  "declaracion_retefuente": "Declaración de retención en la fuente",
+  "declaracion_ica": "Declaración de ICA",
+  "exogena": "Información exógena (formatos o reportes)",
+  "otro_tributario": "Otro documento tributario",
+  "desconocido": "Sin clasificar"
+ },
+ "politicas": [
+  "politica_cxc_deterioro",
+  "politica_inventarios",
+  "politica_beneficios_empleados",
+  "politica_ppye",
+  "politica_provisiones",
+  "politica_hechos_posteriores",
+  "politica_ingresos",
+  "politica_efectivo_bancos",
+  "politica_cxp",
+  "politica_partes_relacionadas"
+ ],
+ "modulos": [
+  {
+   "id": "REC",
+   "orden": 0,
+   "slug": "00-recepcion-clasificacion",
+   "agente": "00-recepcion-clasificacion.md",
+   "nombre": "Recepción y clasificación de la información",
+   "ref_papel": null,
+   "prefijo_id": null,
+   "depende_de": [],
+   "usa_si_existe": [],
+   "modo": "automatico",
+   "onda": 0,
+   "requiere": [],
+   "minimo": [],
+   "opcional": [],
+   "entregables": {
+    "excel": "Inventario_Recepcion.xlsx",
+    "word": null
+   },
+   "hojas": [],
+   "hojas_minimas": [],
+   "hoja_hallazgos": null,
+   "estados_permitidos": [
+    "PROPUESTO",
+    "PRESUNTA"
+   ],
+   "nota": "Lee la carpeta vinculada tal como esté, identifica empresas y tipos de documento, arma la ficha y el estado de cada empresa."
+  },
+  {
+   "id": "P1",
+   "orden": 1,
+   "slug": "p1-planeacion-materialidad",
+   "agente": "p1-planeacion-materialidad.md",
+   "nombre": "Planeación del cierre: materialidad, mapa de riesgo y cronograma",
+   "ref_papel": "PT-P1",
+   "prefijo_id": "H-P1",
+   "depende_de": [],
+   "usa_si_existe": [],
+   "modo": "automatico",
+   "onda": 1,
+   "requiere": [
+    [
+     "balance_prueba_terceros"
+    ]
+   ],
+   "minimo": [
+    [
+     "balance_prueba_terceros"
+    ]
+   ],
+   "opcional": [],
+   "entregables": {
+    "excel": "PT-P1_Planeacion_Cierre_{EMPRESA}.xlsx",
+    "word": "Memorando_Planeacion_{EMPRESA}.docx"
+   },
+   "hojas": [
+    "Lectura",
+    "Materialidad",
+    "Mapa_Riesgos",
+    "Cronograma",
+    "Anomalias",
+    "Control"
+   ],
+   "hojas_minimas": [
+    "Lectura",
+    "Materialidad",
+    "Anomalias",
+    "Control"
+   ],
+   "hoja_hallazgos": "Anomalias",
+   "estados_permitidos": [
+    "PROPUESTO",
+    "PRESUNTA"
+   ],
+   "nota": "Fija la materialidad que usan todos los demás módulos; la registra con parametros_cierre.py, con su base y su fuente."
+  },
+  {
+   "id": "P2",
+   "orden": 2,
+   "slug": "p2-depuracion-saldos",
+   "agente": "p2-depuracion-saldos.md",
+   "nombre": "Del balance de prueba a la matriz de hallazgos",
+   "ref_papel": "PT-P2",
+   "prefijo_id": "H-P2",
+   "depende_de": [
+    "P1"
+   ],
+   "usa_si_existe": [],
+   "modo": "automatico",
+   "onda": 2,
+   "requiere": [
+    [
+     "balance_prueba_terceros"
+    ]
+   ],
+   "minimo": [
+    [
+     "balance_prueba_terceros"
+    ]
+   ],
+   "opcional": [],
+   "entregables": {
+    "excel": "PT-P2_Depuracion_Saldos_{EMPRESA}.xlsx",
+    "word": "Informe_PT-P2_{EMPRESA}.docx"
+   },
+   "hojas": [
+    "Lectura",
+    "Pruebas",
+    "Hallazgos",
+    "Ajustes_propuestos",
+    "Control"
+   ],
+   "hojas_minimas": [
+    "Lectura",
+    "Hallazgos",
+    "Ajustes_propuestos",
+    "Control"
+   ],
+   "hoja_hallazgos": "Hallazgos",
+   "estados_permitidos": [
+    "PROPUESTO",
+    "PRESUNTA"
+   ],
+   "nota": ""
+  },
+  {
+   "id": "P3",
+   "orden": 3,
+   "slug": "p3-causacion-corte",
+   "agente": "p3-causacion-corte.md",
+   "nombre": "¿Se causó todo, todos los meses?",
+   "ref_papel": "PT-P3",
+   "prefijo_id": "H-P3",
+   "depende_de": [
+    "P1"
+   ],
+   "usa_si_existe": [],
+   "modo": "automatico",
+   "onda": 2,
+   "requiere": [
+    [
+     "estado_resultados_mensual"
+    ]
+   ],
+   "minimo": [
+    [
+     "estado_resultados_mensual"
+    ]
+   ],
+   "opcional": [],
+   "entregables": {
+    "excel": "PT-P3_Causacion_Corte_{EMPRESA}.xlsx",
+    "word": "Informe_PT-P3_{EMPRESA}.docx"
+   },
+   "hojas": [
+    "Lectura",
+    "Recurrencia",
+    "Remisiones",
+    "Hallazgos",
+    "Ajustes_propuestos",
+    "Control"
+   ],
+   "hojas_minimas": [
+    "Lectura",
+    "Recurrencia",
+    "Hallazgos",
+    "Ajustes_propuestos",
+    "Control"
+   ],
+   "hoja_hallazgos": "Hallazgos",
+   "estados_permitidos": [
+    "PROPUESTO",
+    "PRESUNTA"
+   ],
+   "nota": ""
+  },
+  {
+   "id": "P4",
+   "orden": 4,
+   "slug": "p4-circularizacion",
+   "agente": "p4-circularizacion.md",
+   "nombre": "Circularización de clientes y proveedores",
+   "ref_papel": "PT-P4",
+   "prefijo_id": "H-P4",
+   "depende_de": [
+    "P1"
+   ],
+   "usa_si_existe": [
+    "P2",
+    "P3",
+    "P5"
+   ],
+   "modo": "tres_turnos",
+   "onda": 3,
+   "requiere": [
+    [
+     "cartera_edades"
+    ]
+   ],
+   "minimo": [
+    [
+     "cartera_edades"
+    ]
+   ],
+   "opcional": [
+    "cxp_proveedores",
+    "notas_credito_posteriores",
+    "directorio_terceros",
+    "respuestas_circularizacion",
+    "pagos_cobros_posteriores"
+   ],
+   "entregables": {
+    "excel": "PT-P4_Circularizacion_{EMPRESA}.xlsx",
+    "word": "Informe_PT-P4_{EMPRESA}.docx"
+   },
+   "hojas": [
+    "Lectura",
+    "Poblacion",
+    "Seguimiento",
+    "Diferencias",
+    "Alternativos",
+    "Hallazgos",
+    "Ajustes_propuestos",
+    "Control"
+   ],
+   "hojas_minimas": [
+    "Lectura",
+    "Poblacion",
+    "Control"
+   ],
+   "hoja_hallazgos": "Hallazgos",
+   "estados_permitidos": [
+    "PROPUESTO",
+    "PRESUNTA"
+   ],
+   "nota": "Turno 1 (propuesta) y turno 2 (cartas en borrador) corren solos. El turno 3 solo corre si hay respuestas reales de terceros."
+  },
+  {
+   "id": "P5",
+   "orden": 5,
+   "slug": "p5-deterioro-cartera",
+   "agente": "p5-deterioro-cartera.md",
+   "nombre": "Deterioro de cartera según la política de la empresa",
+   "ref_papel": "PT-P5",
+   "prefijo_id": "H-P5",
+   "depende_de": [
+    "P1"
+   ],
+   "usa_si_existe": [
+    "P4"
+   ],
+   "modo": "automatico",
+   "onda": 2,
+   "requiere": [
+    [
+     "cartera_edades"
+    ],
+    [
+     "balance_prueba_terceros"
+    ],
+    [
+     "politica_cxc_deterioro",
+     "manual_politicas"
+    ]
+   ],
+   "minimo": [
+    [
+     "cartera_edades"
+    ],
+    [
+     "balance_prueba_terceros"
+    ]
+   ],
+   "opcional": [],
+   "entregables": {
+    "excel": "PT-P5_Deterioro_Cartera_{EMPRESA}.xlsx",
+    "word": "Informe_PT-P5_{EMPRESA}.docx"
+   },
+   "hojas": [
+    "Datos_origen",
+    "Lectura",
+    "Calculo_politica",
+    "Contraste_y_asiento",
+    "Hallazgos",
+    "Ajustes_propuestos",
+    "Alertas_politica",
+    "Control"
+   ],
+   "hojas_minimas": [
+    "Datos_origen",
+    "Lectura",
+    "Hallazgos",
+    "Ajustes_propuestos",
+    "Control"
+   ],
+   "hoja_hallazgos": "Hallazgos",
+   "estados_permitidos": [
+    "PROPUESTO",
+    "PRESUNTA"
+   ],
+   "nota": "Sin política: tasas en celdas amarillas vacías y ajuste pendiente (no se inventan tasas)."
+  },
+  {
+   "id": "P6",
+   "orden": 6,
+   "slug": "p6-inventarios",
+   "agente": "p6-inventarios.md",
+   "nombre": "Inventarios: la política frente a la norma",
+   "ref_papel": "PT-P6",
+   "prefijo_id": "H-P6",
+   "depende_de": [
+    "P1"
+   ],
+   "usa_si_existe": [],
+   "modo": "automatico",
+   "onda": 2,
+   "requiere": [
+    [
+     "inventario_valorizado"
+    ],
+    [
+     "balance_prueba_terceros"
+    ],
+    [
+     "politica_inventarios",
+     "manual_politicas"
+    ]
+   ],
+   "minimo": [
+    [
+     "inventario_valorizado"
+    ],
+    [
+     "balance_prueba_terceros"
+    ]
+   ],
+   "opcional": [],
+   "entregables": {
+    "excel": "PT-P6_Inventarios_{EMPRESA}.xlsx",
+    "word": "Informe_PT-P6_{EMPRESA}.docx"
+   },
+   "hojas": [
+    "Datos_origen",
+    "Lectura",
+    "Capacidad_normal",
+    "Dos_opticas",
+    "Inconsistencias_politica",
+    "Conteo_fisico",
+    "Mermas",
+    "Hallazgos",
+    "Ajustes_propuestos",
+    "Control"
+   ],
+   "hojas_minimas": [
+    "Datos_origen",
+    "Lectura",
+    "Hallazgos",
+    "Ajustes_propuestos",
+    "Control"
+   ],
+   "hoja_hallazgos": "Hallazgos",
+   "estados_permitidos": [
+    "PROPUESTO",
+    "PRESUNTA"
+   ],
+   "nota": ""
+  },
+  {
+   "id": "P7",
+   "orden": 7,
+   "slug": "p7-nomina-prestaciones",
+   "agente": "p7-nomina-prestaciones.md",
+   "nombre": "¿Está todo causado? Nómina y prestaciones contra el balance",
+   "ref_papel": "PT-P7",
+   "prefijo_id": "H-P7",
+   "depende_de": [
+    "P1"
+   ],
+   "usa_si_existe": [],
+   "modo": "automatico",
+   "onda": 2,
+   "requiere": [
+    [
+     "nomina_acumulado_empleado"
+    ],
+    [
+     "nomina_libro"
+    ],
+    [
+     "nomina_consolidado_prestaciones"
+    ],
+    [
+     "balance_prueba_terceros"
+    ],
+    [
+     "politica_beneficios_empleados",
+     "manual_politicas"
+    ]
+   ],
+   "minimo": [
+    [
+     "nomina_consolidado_prestaciones"
+    ],
+    [
+     "balance_prueba_terceros"
+    ]
+   ],
+   "opcional": [],
+   "entregables": {
+    "excel": "PT-P7_Nomina_Prestaciones_{EMPRESA}.xlsx",
+    "word": "Informe_PT-P7_{EMPRESA}.docx"
+   },
+   "hojas": [
+    "Datos_origen",
+    "Lectura",
+    "Poblacion",
+    "Clasificacion_pagos",
+    "Recalculo_por_empleado",
+    "Diferencias_por_causa",
+    "Deducciones_y_aportes",
+    "Hallazgos",
+    "Ajustes_propuestos",
+    "Alertas_politica",
+    "Control"
+   ],
+   "hojas_minimas": [
+    "Datos_origen",
+    "Lectura",
+    "Hallazgos",
+    "Ajustes_propuestos",
+    "Control"
+   ],
+   "hoja_hallazgos": "Hallazgos",
+   "estados_permitidos": [
+    "PROPUESTO",
+    "PRESUNTA"
+   ],
+   "nota": "Datos personales de empleados: anonimizar (Ley 1581 de 2012); sin nombres en los informes."
+  },
+  {
+   "id": "BANCOS",
+   "orden": 8,
+   "slug": "bancos-conciliacion",
+   "agente": "bancos-conciliacion.md",
+   "nombre": "Conciliación bancaria del mes",
+   "ref_papel": "PT-P7b",
+   "prefijo_id": null,
+   "depende_de": [],
+   "usa_si_existe": [],
+   "modo": "por_periodo",
+   "onda": 2,
+   "requiere": [
+    [
+     "libro_bancos"
+    ],
+    [
+     "extracto_bancario"
+    ]
+   ],
+   "minimo": [
+    [
+     "libro_bancos"
+    ],
+    [
+     "extracto_bancario"
+    ]
+   ],
+   "opcional": [],
+   "entregables": {
+    "excel": "Conciliacion_Bancaria_{EMPRESA}_{MMMAAAA}.xlsx",
+    "word": null
+   },
+   "hojas": [
+    "Conciliacion",
+    "En_bancos_no_en_libros",
+    "En_libros_no_en_bancos",
+    "Diferencias",
+    "Observaciones"
+   ],
+   "hojas_minimas": [
+    "Conciliacion",
+    "Observaciones"
+   ],
+   "hoja_hallazgos": null,
+   "estados_permitidos": [
+    "PROPUESTO",
+    "PRESUNTA"
+   ],
+   "nota": "Una corrida por mes y por cuenta bancaria. Sin política ni materialidad. La cifra de control debe dar cero."
+  },
+  {
+   "id": "P8",
+   "orden": 9,
+   "slug": "p8-ppye-provisiones",
+   "agente": "p8-ppye-provisiones.md",
+   "nombre": "Propiedades, planta y equipo, provisiones y contingencias",
+   "ref_papel": "PT-P8",
+   "prefijo_id": "H-P8",
+   "depende_de": [
+    "P1"
+   ],
+   "usa_si_existe": [],
+   "modo": "automatico",
+   "onda": 2,
+   "requiere": [
+    [
+     "registro_ppye"
+    ],
+    [
+     "relacion_procesos"
+    ],
+    [
+     "balance_prueba_terceros"
+    ],
+    [
+     "politica_ppye",
+     "manual_politicas"
+    ],
+    [
+     "politica_provisiones",
+     "manual_politicas"
+    ]
+   ],
+   "minimo": [
+    [
+     "balance_prueba_terceros"
+    ],
+    [
+     "registro_ppye",
+     "relacion_procesos"
+    ]
+   ],
+   "opcional": [],
+   "entregables": {
+    "excel": "PT-P8_PPyE_Provisiones_{EMPRESA}.xlsx",
+    "word": "Informe_PT-P8_{EMPRESA}.docx"
+   },
+   "hojas": [
+    "Datos_origen",
+    "Lectura",
+    "Cuadre_balance",
+    "Depreciacion_recalculada",
+    "PPyE_vs_politica",
+    "Matriz_situaciones",
+    "Hallazgos",
+    "Ajustes_propuestos",
+    "Alertas_politica",
+    "Control"
+   ],
+   "hojas_minimas": [
+    "Datos_origen",
+    "Lectura",
+    "Hallazgos",
+    "Ajustes_propuestos",
+    "Control"
+   ],
+   "hoja_hallazgos": "Hallazgos",
+   "estados_permitidos": [
+    "PROPUESTO",
+    "PRESUNTA"
+   ],
+   "nota": "PPyE y provisiones son dos pruebas: si falta uno de los dos archivos, se hace la otra y se declara."
+  },
+  {
+   "id": "P9",
+   "orden": 10,
+   "slug": "p9-revision-final",
+   "agente": "p9-revision-final.md",
+   "nombre": "Revisión final: hechos posteriores, negocio en marcha y memorando de ajustes",
+   "ref_papel": "PT-P9",
+   "prefijo_id": "H-P9",
+   "depende_de": [
+    "P1"
+   ],
+   "usa_si_existe": [
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P10",
+    "P11"
+   ],
+   "modo": "final",
+   "onda": 4,
+   "requiere": [
+    [
+     "estados_financieros"
+    ],
+    [
+     "hechos_posteriores_relacion"
+    ],
+    [
+     "matriz_hallazgos"
+    ],
+    [
+     "balance_prueba_terceros"
+    ],
+    [
+     "politica_hechos_posteriores",
+     "manual_politicas"
+    ]
+   ],
+   "minimo": [
+    [
+     "balance_prueba_terceros"
+    ],
+    [
+     "matriz_hallazgos"
+    ]
+   ],
+   "opcional": [],
+   "entregables": {
+    "excel": "PT-P9_Revision_Final_Cierre_{EMPRESA}.xlsx",
+    "word": "Memorando_Revision_Final_PT-P9_{EMPRESA}.docx"
+   },
+   "hojas": [
+    "Datos_origen",
+    "Lectura",
+    "Hechos_posteriores",
+    "Memorando_ajustes",
+    "EEFF_ajustados",
+    "Negocio_en_marcha",
+    "Patrimonio",
+    "Hallazgos",
+    "Alertas_politica",
+    "Control"
+   ],
+   "hojas_minimas": [
+    "Datos_origen",
+    "Lectura",
+    "Memorando_ajustes",
+    "Hallazgos",
+    "Control"
+   ],
+   "hoja_hallazgos": "Hallazgos",
+   "estados_permitidos": [
+    "PROPUESTO",
+    "PRESUNTA"
+   ],
+   "nota": "Corre en contexto limpio: el revisor no debe conocer cómo se hizo el trabajo. La matriz de hallazgos la consolida consolidar_matriz.py."
+  },
+  {
+   "id": "P10",
+   "orden": 11,
+   "slug": "p10-dian-vs-contabilidad",
+   "agente": "p10-dian-vs-contabilidad.md",
+   "nombre": "Lo que la DIAN ya sabe y su contabilidad no",
+   "ref_papel": "PT-F",
+   "prefijo_id": "H-F",
+   "depende_de": [
+    "P1"
+   ],
+   "usa_si_existe": [],
+   "modo": "automatico",
+   "onda": 2,
+   "requiere": [
+    [
+     "fe_emitidos"
+    ],
+    [
+     "fe_recibidos"
+    ],
+    [
+     "auxiliar_contable"
+    ],
+    [
+     "balance_prueba_terceros"
+    ]
+   ],
+   "minimo": [
+    [
+     "balance_prueba_terceros"
+    ],
+    [
+     "fe_emitidos",
+     "fe_recibidos"
+    ]
+   ],
+   "opcional": [],
+   "entregables": {
+    "excel": "PT-F_DIAN_vs_Contabilidad_{EMPRESA}.xlsx",
+    "word": "Informe_PT-F_{EMPRESA}.docx"
+   },
+   "hojas": [
+    "Datos_origen",
+    "Lectura",
+    "Cruce_emitidos",
+    "Cruce_recibidos",
+    "Eventos_RADIAN",
+    "Hallazgos",
+    "Ajustes_propuestos",
+    "Control"
+   ],
+   "hojas_minimas": [
+    "Datos_origen",
+    "Lectura",
+    "Hallazgos",
+    "Ajustes_propuestos",
+    "Control"
+   ],
+   "hoja_hallazgos": "Hallazgos",
+   "estados_permitidos": [
+    "PROPUESTO",
+    "PRESUNTA"
+   ],
+   "nota": ""
+  },
+  {
+   "id": "P11",
+   "orden": 12,
+   "slug": "p11-gasto-ante-la-dian",
+   "agente": "p11-gasto-ante-la-dian.md",
+   "nombre": "El gasto ante la DIAN",
+   "ref_papel": "PT-G",
+   "prefijo_id": "H-G",
+   "depende_de": [
+    "P1"
+   ],
+   "usa_si_existe": [
+    "P10"
+   ],
+   "modo": "automatico",
+   "onda": 3,
+   "requiere": [
+    [
+     "fe_riesgo_fiscal"
+    ],
+    [
+     "comprobantes_detallados"
+    ],
+    [
+     "auxiliar_caja_general"
+    ],
+    [
+     "balance_prueba_terceros"
+    ]
+   ],
+   "minimo": [
+    [
+     "balance_prueba_terceros"
+    ],
+    [
+     "fe_riesgo_fiscal",
+     "comprobantes_detallados",
+     "auxiliar_caja_general"
+    ]
+   ],
+   "opcional": [],
+   "entregables": {
+    "excel": "PT-G_Gasto_ante_la_DIAN_{EMPRESA}.xlsx",
+    "word": "Informe_PT-G_{EMPRESA}.docx"
+   },
+   "hojas": [
+    "Datos_origen",
+    "Lectura",
+    "Hallazgos_Cotejo",
+    "Bancarizacion",
+    "Gastos_y_costos",
+    "Conciliacion_fiscal",
+    "Hallazgos",
+    "Ajustes_propuestos",
+    "Control"
+   ],
+   "hojas_minimas": [
+    "Datos_origen",
+    "Lectura",
+    "Hallazgos",
+    "Ajustes_propuestos",
+    "Control"
+   ],
+   "hoja_hallazgos": "Hallazgos",
+   "estados_permitidos": [
+    "PROPUESTO",
+    "CONCILIACIÓN FISCAL",
+    "PRESUNTA"
+   ],
+   "nota": ""
+  },
+  {
+   "id": "P12",
+   "orden": 13,
+   "slug": "p12-iva-formulario-300",
+   "agente": "p12-iva-formulario-300.md",
+   "nombre": "El IVA declarado contra la facturación",
+   "ref_papel": "PT-IVA",
+   "prefijo_id": "H-IVA",
+   "depende_de": [],
+   "usa_si_existe": [],
+   "modo": "por_periodo",
+   "onda": 2,
+   "requiere": [
+    [
+     "fe_emitidos"
+    ],
+    [
+     "fe_recibidos"
+    ],
+    [
+     "fe_hoja_trabajo_iva"
+    ],
+    [
+     "declaracion_iva_300"
+    ]
+   ],
+   "minimo": [
+    [
+     "fe_emitidos"
+    ],
+    [
+     "fe_recibidos"
+    ]
+   ],
+   "opcional": [],
+   "entregables": {
+    "excel": "PT-IVA_Papel_Trabajo_300_{EMPRESA}.xlsx",
+    "word": "Informe_PT-IVA_{EMPRESA}.docx"
+   },
+   "hojas": [
+    "Datos_origen",
+    "Lectura",
+    "Clasificacion_ventas",
+    "Descontables",
+    "Prorrateo",
+    "Retenciones",
+    "Papel_300",
+    "Puente_Cotejo",
+    "Comparacion_declarada",
+    "Hallazgos",
+    "Ajustes_propuestos",
+    "Control"
+   ],
+   "hojas_minimas": [
+    "Datos_origen",
+    "Lectura",
+    "Papel_300",
+    "Hallazgos",
+    "Ajustes_propuestos",
+    "Control"
+   ],
+   "hoja_hallazgos": "Hallazgos",
+   "estados_permitidos": [
+    "PROPUESTO",
+    "PRESUNTA"
+   ],
+   "nota": "Una corrida por período de IVA: los archivos de cada período llevan el sufijo AAAAPNN (con_sufijo) y los hallazgos continúan la numeración de los otros períodos (primer_id), para que los IDs sean únicos en la carpeta. Corregir o no la declaración lo decide el contador."
+  },
+  {
+   "id": "M7",
+   "orden": 14,
+   "slug": "m7-asesor-fiscal",
+   "agente": "m7-asesor-fiscal.md",
+   "nombre": "Asesor fiscal de cierre (barrido proactivo y consultas)",
+   "ref_papel": "BARRIDO",
+   "prefijo_id": null,
+   "depende_de": [],
+   "usa_si_existe": [
+    "P1",
+    "P10",
+    "P11",
+    "P12"
+   ],
+   "modo": "bajo_demanda",
+   "onda": 5,
+   "requiere": [
+    [
+     "balance_prueba_terceros"
+    ]
+   ],
+   "minimo": [
+    [
+     "balance_prueba_terceros"
+    ]
+   ],
+   "opcional": [
+    "ficha_empresa",
+    "declaracion_renta",
+    "declaracion_retefuente",
+    "declaracion_ica",
+    "exogena",
+    "rut",
+    "otro_tributario"
+   ],
+   "entregables": {
+    "excel": "Barrido_Fiscal_{EMPRESA}.xlsx",
+    "word": "Barrido_Fiscal_{EMPRESA}.docx"
+   },
+   "hojas": [
+    "Lectura",
+    "Barrido",
+    "Calendario",
+    "Control"
+   ],
+   "hojas_minimas": [
+    "Lectura",
+    "Barrido",
+    "Control"
+   ],
+   "hoja_hallazgos": null,
+   "estados_permitidos": [
+    "PROPUESTO",
+    "PRESUNTA"
+   ],
+   "nota": "El barrido corre solo; las consultas puntuales se atienden bajo demanda con el mismo agente."
+  },
+  {
+   "id": "M8",
+   "orden": 15,
+   "slug": "m8-tablero-cierre",
+   "agente": "m8-tablero-cierre.md",
+   "nombre": "Tablero de cierre: tareas, cronograma y dashboard",
+   "ref_papel": "TABLERO",
+   "prefijo_id": null,
+   "depende_de": [],
+   "usa_si_existe": [
+    "P1"
+   ],
+   "modo": "automatico",
+   "onda": 5,
+   "requiere": [
+    [
+     "balance_prueba_terceros"
+    ]
+   ],
+   "minimo": [
+    [
+     "balance_prueba_terceros"
+    ]
+   ],
+   "opcional": [],
+   "entregables": {
+    "excel": "Tablero_Cierre_{EMPRESA}.xlsx",
+    "word": "Dashboard_Cierre_{EMPRESA}.html"
+   },
+   "hojas": [
+    "Tareas",
+    "Cronograma",
+    "Resumen"
+   ],
+   "hojas_minimas": [
+    "Tareas",
+    "Cronograma",
+    "Resumen"
+   ],
+   "hoja_hallazgos": null,
+   "estados_permitidos": [
+    "PROPUESTO",
+    "PRESUNTA"
+   ],
+   "nota": "Motor de reglas por código PUC y fechas hábiles (sin IA): scripts/tablero_cierre.py."
+  },
+  {
+   "id": "M9",
+   "orden": 16,
+   "slug": "m9-notas-estados-financieros",
+   "agente": "m9-notas-estados-financieros.md",
+   "nombre": "Notas a los estados financieros",
+   "ref_papel": "NOTAS",
+   "prefijo_id": null,
+   "depende_de": [
+    "P9"
+   ],
+   "usa_si_existe": [
+    "P10",
+    "P11"
+   ],
+   "modo": "final",
+   "onda": 5,
+   "requiere": [
+    [
+     "balance_ajustado",
+     "balance_prueba_terceros"
+    ],
+    [
+     "ficha_empresa"
+    ],
+    [
+     "manual_politicas",
+     "politica_cxc_deterioro",
+     "politica_inventarios",
+     "politica_beneficios_empleados",
+     "politica_ppye",
+     "politica_provisiones",
+     "politica_hechos_posteriores",
+     "politica_ingresos",
+     "politica_efectivo_bancos",
+     "politica_cxp",
+     "politica_partes_relacionadas"
+    ],
+    [
+     "estados_financieros"
+    ]
+   ],
+   "minimo": [
+    [
+     "balance_ajustado",
+     "balance_prueba_terceros"
+    ]
+   ],
+   "opcional": [
+    "acta_asamblea",
+    "certificado_existencia"
+   ],
+   "entregables": {
+    "excel": "Indice_Expediente_Cierre_{AAAA}.xlsx",
+    "word": "Notas_EEFF_{AAAA}_{EMPRESA}.docx"
+   },
+   "hojas": [
+    "Indice",
+    "Referencias_cruzadas",
+    "Pendientes_para_presentar"
+   ],
+   "hojas_minimas": [
+    "Indice",
+    "Pendientes_para_presentar"
+   ],
+   "hoja_hallazgos": null,
+   "estados_permitidos": [
+    "PROPUESTO",
+    "PRESUNTA"
+   ],
+   "nota": "Cuatro fases en una sola corrida: lectura e índice, redacción con cifras_notas.json, cuadre con cuadre_notas.py e índice del expediente."
+  },
+  {
+   "id": "REV",
+   "orden": 17,
+   "slug": "99-revisor-independiente",
+   "agente": "99-revisor-independiente.md",
+   "nombre": "Revisión independiente de calidad y consistencia",
+   "ref_papel": null,
+   "prefijo_id": null,
+   "depende_de": [],
+   "usa_si_existe": [],
+   "modo": "final",
+   "onda": 6,
+   "requiere": [],
+   "minimo": [],
+   "opcional": [
+    "balance_prueba_terceros",
+    "balance_ajustado",
+    "ficha_empresa",
+    "estados_financieros"
+   ],
+   "entregables": {
+    "excel": "Informe_Revision_Independiente_{EMPRESA}.md",
+    "word": null
+   },
+   "hojas": [],
+   "hojas_minimas": [],
+   "hoja_hallazgos": null,
+   "estados_permitidos": [
+    "PROPUESTO",
+    "PRESUNTA"
+   ],
+   "nota": "Contexto limpio: no conoce cómo se hizo el trabajo; verifica contra los archivos originales y los scripts del pipeline. Los opcionales son sus puntos de referencia independientes."
+  }
+ ]
+}

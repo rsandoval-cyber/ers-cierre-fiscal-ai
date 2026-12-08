@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@@TITULO@@</title>
+<style>
+:root{--az:#1F3864;--gris:#595959;--borde:#D0D5DD;--fondo:#F5F7FA;--rojo:#C00000;--ambar:#9C5700;--verde:#2E7D32;--azul:#1F5FA8}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 Arial,Helvetica,sans-serif;color:#1B1F24;background:var(--fondo)}
+header.cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px;background:var(--az);color:#fff;padding:14px 22px}
+header.cab h1{margin:0;font-size:22px}
+header.cab p{margin:2px 0 0}
+.foto{font-size:13px;opacity:.95}
+.ley{margin:0;padding:8px 22px;background:#E8EDF5;color:var(--az);font-size:13px}
+.filtros{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 22px;background:#fff;border-bottom:1px solid var(--borde)}
+.filtros label{font-size:13px;color:var(--gris)}
+.filtros select{margin-left:4px;padding:4px 6px;font:inherit;border:1px solid var(--borde);border-radius:4px;background:#fff}
+button{font:inherit;cursor:pointer}
+#limpiar{padding:5px 12px;border:1px solid var(--az);border-radius:4px;background:#fff;color:var(--az)}
+#limpiar:hover{background:var(--az);color:#fff}
+.ruta{margin:0;flex:1 1 100%;font-size:13px;color:var(--gris)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:2px 4px 2px 10px;border-radius:12px;background:#DCE6F5;color:var(--az);font-size:13px}
+.chip button{border:0;background:transparent;color:var(--az);font-size:16px;line-height:1;padding:0 6px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;padding:14px 22px 6px}
+.kpi{background:#fff;border:1px solid var(--borde);border-radius:6px;padding:10px 12px}
+.kpi span{display:block;font-size:12px;color:var(--gris)}
+.kpi b{display:block;margin-top:2px;font-size:22px;color:var(--az)}
+.kpi.mal b{color:var(--rojo)}
+.kpi.aviso b{color:var(--ambar)}
+.estados{margin:0;padding:4px 22px 10px;font-size:13px;color:var(--gris)}
+.estados b{color:#1B1F24}
+.tabs{display:flex;flex-wrap:wrap;gap:2px;padding:0 22px;border-bottom:1px solid var(--borde);background:#fff}
+.tabs button{padding:10px 16px;border:0;border-bottom:3px solid transparent;background:transparent;color:var(--gris)}
+.tabs button:hover{color:var(--az)}
+.tabs button.activa{border-bottom-color:var(--az);color:var(--az);font-weight:bold}
+main{padding:16px 22px 24px}
+.panel{display:none}
+.panel.activo{display:block}
+h2{margin:18px 0 8px;font-size:16px;color:var(--az)}
+h2:first-child{margin-top:0}
+p.nota{margin:4px 0 10px;font-size:13px;color:var(--gris)}
+p.vacio{margin:20px 0;padding:18px;background:#fff;border:1px dashed var(--borde);border-radius:6px;color:var(--gris)}
+.fichas{display:flex;flex-wrap:wrap;gap:10px}
+.ficha{min-width:130px;padding:10px 14px;border:1px solid var(--borde);border-radius:6px;background:#fff;text-align:left}
+.ficha b{display:block;font-size:22px}
+.ficha span{font-size:13px;color:var(--gris)}
+.ficha:hover{border-color:var(--az)}
+.s-vencida{color:var(--rojo)}
+.s-pronto{color:var(--ambar)}
+.s-aldia{color:var(--verde)}
+.s-hecha{color:var(--azul)}
+.ins{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;background:#EEF1F5}
+.ins.s-vencida{background:#FDE3E3}
+.ins.s-pronto{background:#FFF1D6}
+.ins.s-aldia{background:#E2F2E4}
+.ins.s-hecha{background:#DDEBFA}
+.ins.p-alta{background:#FDE3E3;color:var(--rojo)}
+.ins.p-media{background:#FFF1D6;color:var(--ambar)}
+.ins.p-baja{background:#EEF1F5;color:var(--gris)}
+.ins.p-sin{background:#EEF1F5;color:var(--gris)}
+.scroll{overflow-x:auto;background:#fff;border:1px solid var(--borde);border-radius:6px}
+table{border-collapse:collapse;width:100%}
+.tabla th,.tabla td{padding:6px 9px;border-bottom:1px solid #E6E9EE;text-align:left;vertical-align:top}
+.tabla th{background:#EEF1F5;color:var(--az);font-size:12px;white-space:nowrap}
+.tabla td.num,.tabla th.num{text-align:right;white-space:nowrap}
+.tabla tr[data-dim]{cursor:pointer}
+.tabla tr[data-dim]:hover td{background:#F0F5FD}
+.tabla tr.sep td{background:#F7F9FC;font-weight:bold;color:var(--az)}
+.tabla tfoot td{font-weight:bold;background:#F7F9FC}
+.tenue{color:var(--gris)}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}
+.graf{width:100%;height:auto;background:#fff;border:1px solid var(--borde);border-radius:6px}
+.graf text{font:11px Arial,Helvetica,sans-serif;fill:#595959}
+.graf .plan{fill:none;stroke:#7F8EA8;stroke-width:2}
+.graf .real{fill:none;stroke:#2E7D32;stroke-width:2.5}
+.graf .hoy{stroke:#C00000;stroke-width:1.5;stroke-dasharray:4 3}
+.graf .eje{stroke:#C9CFD8;stroke-width:1}
+.graf .barra{fill:#9DC3E6}
+.graf .barra.dia-hoy{fill:#FFC000}
+.gantt th,.gantt td{padding:3px 4px;border:1px solid #E6E9EE;font-size:12px;text-align:center}
+.gantt th{background:#EEF1F5;color:var(--az)}
+.gantt th.dia{min-width:38px;font-weight:normal}
+.gantt th.dia.hoy{background:#FFC000;color:#000;font-weight:bold}
+.gantt td.cuenta,.gantt td.tarea,.gantt td.quien{text-align:left;white-space:nowrap}
+.gantt td.tarea{max-width:260px;overflow:hidden;text-overflow:ellipsis}
+.gantt td.b-hecha{background:#A9D08E}
+.gantt td.b-vencida{background:#FF7C80}
+.gantt td.b-curso{background:#9DC3E6}
+.gantt td.b-pend{background:#D9D9D9}
+.leyenda{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 10px;font-size:12px;color:var(--gris)}
+.leyenda i{display:inline-block;width:14px;height:10px;margin-right:4px;border:1px solid #BFC5CE}
+footer{padding:12px 22px 22px;font-size:12px;color:var(--gris)}
+footer p{margin:2px 0}
+@media print{.filtros,.tabs{display:none}.panel{display:block;page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="cab">
+  <div>
+    <h1>Tablero de cierre</h1>
+    <p><b>@@EMPRESA@@</b> · NIT @@NIT@@</p>
+  </div>
+  <p class="foto">@@FOTO@@</p>
+</header>
+<p class="ley">La IA propone; el contador decide y firma. Esta foto es de solo lectura: para cambiar responsables, fechas o estados use el Excel del tablero y vuelva a generar el dashboard.</p>
+<section class="filtros" aria-label="Filtros">
+  <label>Estado <select id="f-estado"><option value="">Todos</option><option value="Pendiente">Pendiente</option><option value="En curso">En curso</option><option value="Hecho">Hecho</option></select></label>
+  <label>Prioridad <select id="f-prioridad"><option value="">Todas</option><option value="Alta">Alta</option><option value="Media">Media</option><option value="Baja">Baja</option><option value="Sin definir">Sin definir</option></select></label>
+  <label>Situación <select id="f-situacion"><option value="">Todas</option><option value="Vencida">Vencida</option><option value="Vence pronto">Vence pronto</option><option value="Al día">Al día</option><option value="Hecha">Hecha</option></select></label>
+  <button type="button" id="limpiar">Quitar filtros</button>
+  <div class="chips" id="chips"></div>
+  <p class="ruta" id="ruta">Todas las tareas</p>
+</section>
+<section class="kpis" aria-label="Indicadores del cierre">
+  <div class="kpi" data-kpi="avance"><span>Avance</span><b>-</b></div>
+  <div class="kpi" data-kpi="hechas"><span>Tareas hechas</span><b>-</b></div>
+  <div class="kpi mal" data-kpi="vencidas"><span>Vencidas</span><b>-</b></div>
+  <div class="kpi aviso" data-kpi="vencen"><span>Vencen en los próximos 3 días hábiles</span><b>-</b></div>
+  <div class="kpi aviso" data-kpi="alta_sin_responsable"><span>Prioridad Alta sin responsable</span><b>-</b></div>
+  <div class="kpi" data-kpi="dias_restantes"><span>Días hábiles restantes</span><b>-</b></div>
+  <div class="kpi" data-kpi="saldo_alta"><span>Saldo de las tareas Alta abiertas</span><b>-</b></div>
+</section>
+<p class="estados" aria-label="Tareas por estado">
+  <span data-ind="total">Tareas <b>-</b></span> ·
+  <span data-ind="hechas">Hechas <b>-</b></span> ·
+  <span data-ind="en_curso">En curso <b>-</b></span> ·
+  <span data-ind="pendientes">Pendientes <b>-</b></span> ·
+  <span data-ind="vencidas">Vencidas <b>-</b></span>
+</p>
+<nav class="tabs" role="tablist" aria-label="Secciones del dashboard">
+  <button type="button" role="tab" class="activa" data-tab="resumen">Resumen</button>
+  <button type="button" role="tab" data-tab="cronograma">Cronograma</button>
+  <button type="button" role="tab" data-tab="responsables">Responsables</button>
+  <button type="button" role="tab" data-tab="cuentas">Cuentas</button>
+  <button type="button" role="tab" data-tab="riesgos">Riesgos</button>
+  <button type="button" role="tab" data-tab="gantt">Gantt</button>
+</nav>
+<main>
+  <section class="panel activo" id="panel-resumen" role="tabpanel"></section>
+  <section class="panel" id="panel-cronograma" role="tabpanel"></section>
+  <section class="panel" id="panel-responsables" role="tabpanel"></section>
+  <section class="panel" id="panel-cuentas" role="tabpanel"></section>
+  <section class="panel" id="panel-riesgos" role="tabpanel"></section>
+  <section class="panel" id="panel-gantt" role="tabpanel"></section>
+</main>
+<footer>
+  <p>Preparado con asistencia de inteligencia artificial. Requiere revisión y aprobación del Contador Público.</p>
+  <p>Los festivos siguen la Ley 51 de 1983 y la Ley Emiliani: [POR VERIFICAR] cada año. Las prioridades salen de la materialidad del P1.</p>
+</footer>
+<script id="datos" type="application/json">@@DATOS@@</script>
+<script id="nucleo">
+var Nucleo = (function () {
+  function responsable(f) {
+    return f.responsable ? f.responsable : f.cargo + " (sugerido)";
+  }
+  function situacion(f, D) {
+    if (f.estado === "Hecho") return "Hecha";
+    if (f.limite < D.hoy) return "Vencida";
+    if (f.limite <= D.d3) return "Vence pronto";
+    return "Al día";
+  }
+  function indicadores(D, filas) {
+    var r = { total: filas.length, hechas: 0, en_curso: 0, pendientes: 0, vencidas: 0, vencen_pronto: 0, al_dia: 0,
+              alta_sin_responsable: 0, avance: 0, dias_restantes: 0, saldo_alta: 0 };
+    var i, f, s;
+    for (i = 0; i < filas.length; i++) {
+      f = filas[i];
+      if (f.estado === "Hecho") r.hechas++;
+      else if (f.estado === "En curso") r.en_curso++;
+      else if (f.estado === "Pendiente") r.pendientes++;
+      s = situacion(f, D);
+      if (s === "Vencida") r.vencidas++;
+      else if (s === "Vence pronto") r.vencen_pronto++;
+      else if (s === "Al día") r.al_dia++;
+      if (f.prioridad === "Alta" && f.estado !== "Hecho") {
+        r.saldo_alta += Math.abs(f.saldo);
+        if (!f.responsable) r.alta_sin_responsable++;
+      }
+    }
+    r.avance = filas.length ? r.hechas / filas.length : 0;
+    for (i = 0; i < D.dias.length; i++) {
+      if (D.dias[i] >= D.hoy) r.dias_restantes++;
+    }
+    r.saldo_alta = Math.round(r.saldo_alta * 100) / 100;
+    return r;
+  }
+  function cargaPorDia(D, filas) {
+    var out = [], i, j, n;
+    for (i = 0; i < D.dias.length; i++) {
+      n = 0;
+      for (j = 0; j < filas.length; j++) {
+        if (filas[j].estado !== "Hecho" && filas[j].inicio <= D.dias[i] && D.dias[i] <= filas[j].limite) n++;
+      }
+      out.push(n);
+    }
+    return out;
+  }
+  function curvaS(D, filas) {
+    var plan = [], real = [], i, j, p, r;
+    for (i = 0; i < D.dias.length; i++) {
+      p = 0;
+      r = 0;
+      for (j = 0; j < filas.length; j++) {
+        if (filas[j].limite <= D.dias[i]) p++;
+        if (filas[j].estado === "Hecho" && filas[j].hecho_el && filas[j].hecho_el <= D.dias[i]) r++;
+      }
+      plan.push(p);
+      real.push(r);
+    }
+    return { dias: D.dias.slice(), plan: plan, real: real };
+  }
+  function sobrecarga(D, filas, umbral) {
+    var grupos = Object.create(null), out = Object.create(null), k, i, j, n, dias;
+    for (j = 0; j < filas.length; j++) {
+      if (filas[j].estado !== "Hecho") {
+        k = responsable(filas[j]);
+        if (!grupos[k]) grupos[k] = [];
+        grupos[k].push(filas[j]);
+      }
+    }
+    for (k in grupos) {
+      dias = [];
+      for (i = 0; i < D.dias.length; i++) {
+        n = 0;
+        for (j = 0; j < grupos[k].length; j++) {
+          if (grupos[k][j].inicio <= D.dias[i] && D.dias[i] <= grupos[k][j].limite) n++;
+        }
+        if (n >= umbral) dias.push(D.dias[i]);
+      }
+      if (dias.length) out[k] = dias;
+    }
+    return out;
+  }
+  return { responsable: responsable, situacion: situacion, indicadores: indicadores, cargaPorDia: cargaPorDia,
+           curvaS: curvaS, sobrecarga: sobrecarga };
+})();
+</script>
+<script id="app">
+(function () {
+  var D = JSON.parse(document.getElementById("datos").textContent);
+  var N = Nucleo;
+  var filtros = {};
+  var pestana = "resumen";
+  var ETIQ = { responsable: "Responsable", grupo: "Grupo", agente: "Agente", prioridad: "Prioridad", estado: "Estado", situacion: "Situación" };
+  var ORDEN = ["responsable", "grupo", "agente", "prioridad", "estado", "situacion"];
+  var SITS = ["Vencida", "Vence pronto", "Al día", "Hecha"];
+  var CLASE_SIT = { "Vencida": "s-vencida", "Vence pronto": "s-pronto", "Al día": "s-aldia", "Hecha": "s-hecha" };
+  var PRIOS = ["Alta", "Media", "Baja", "Sin definir"];
+  var CLASE_PRIO = { "Alta": "p-alta", "Media": "p-media", "Baja": "p-baja", "Sin definir": "p-sin" };
+  var SEM = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"];
+  var sinAgente = "Sin agente";
+
+  function esc(s) {
+    return String(s === null || s === undefined ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function pesos(n) {
+    var s = String(Math.abs(Math.round(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    return (n < 0 ? "-$ " : "$ ") + s;
+  }
+  function fecha(iso) {
+    return iso ? iso.slice(8, 10) + "/" + iso.slice(5, 7) + "/" + iso.slice(0, 4) : "";
+  }
+  function corta(iso) {
+    return iso.slice(8, 10) + "/" + iso.slice(5, 7);
+  }
+  function diaSem(iso) {
+    return SEM[new Date(Number(iso.slice(0, 4)), Number(iso.slice(5, 7)) - 1, Number(iso.slice(8, 10))).getDay()];
+  }
+  function agentesTexto(f) {
+    return f.agentes.length ? f.agentes.join(" · ") : sinAgente;
+  }
+  function insignia(txt, cls) {
+    return '<span class="ins ' + cls + '">' + esc(txt) + "</span>";
+  }
+  function vacio() {
+    return '<p class="vacio">Sin datos con estos filtros. Use «Quitar filtros» para volver a ver todas las tareas.</p>';
+  }
+  function nombreGrupo(g) {
+    var i;
+    for (i = 0; i < D.filas.length; i++) {
+      if (D.filas[i].grupo === g) return D.filas[i].nombre_grupo;
+    }
+    return "";
+  }
+  function textoFiltro(k, v) {
+    return k === "grupo" ? v + " " + nombreGrupo(v) : v;
+  }
+  function coincide(f, k, v) {
+    if (k === "responsable") return N.responsable(f) === v;
+    if (k === "grupo") return f.grupo === v;
+    if (k === "agente") return v === sinAgente ? f.agentes.length === 0 : f.agentes.indexOf(v) >= 0;
+    if (k === "prioridad") return f.prioridad === v;
+    if (k === "estado") return f.estado === v;
+    if (k === "situacion") return N.situacion(f, D) === v;
+    return true;
+  }
+  function cumple(f) {
+    var i;
+    for (i = 0; i < ORDEN.length; i++) {
+      if (filtros[ORDEN[i]] !== undefined && !coincide(f, ORDEN[i], filtros[ORDEN[i]])) return false;
+    }
+    return true;
+  }
+  function poner(sel, txt) {
+    var els = document.querySelectorAll(sel), i, b;
+    for (i = 0; i < els.length; i++) {
+      b = els[i].querySelector("b");
+      if (b) b.textContent = txt;
+    }
+  }
+
+  // ---- columnas reutilizables de las tablas de tareas
+  var COLS = {
+    cuenta: ["Cuenta", function (f) { return esc(f.cuenta); }, ""],
+    nombre: ["Nombre de la cuenta", function (f) { return esc(f.nombre_cuenta); }, ""],
+    saldo: ["Saldo", function (f) { return pesos(f.saldo); }, "num"],
+    prioridad: ["Prioridad", function (f) { return insignia(f.prioridad, CLASE_PRIO[f.prioridad] || "p-sin"); }, ""],
+    tarea: ["Tarea", function (f) { return esc(f.tarea); }, ""],
+    agente: ["Agente", function (f) { return esc(agentesTexto(f)); }, ""],
+    cargo: ["Cargo sugerido", function (f) { return esc(f.cargo); }, ""],
+    responsable: ["Responsable", function (f) {
+      return f.responsable ? esc(f.responsable) : '<span class="tenue">' + esc(f.cargo) + " (sugerido)</span>";
+    }, ""],
+    inicio: ["Inicio", function (f) { return fecha(f.inicio); }, "num"],
+    limite: ["Límite", function (f) { return fecha(f.limite) + (f.fecha_manual ? " *" : ""); }, "num"],
+    estado: ["Estado", function (f) { return esc(f.estado); }, ""],
+    situacion: ["Situación", function (f) { var s = N.situacion(f, D); return insignia(s, CLASE_SIT[s]); }, ""],
+    nota: ["Nota", function (f) { return esc(f.nota); }, ""]
+  };
+  function tabla(lista, claves, max) {
+    var h = ['<div class="scroll"><table class="tabla"><thead><tr>'], i, j, f, c, tope = max && lista.length > max ? max : lista.length;
+    for (j = 0; j < claves.length; j++) h.push('<th class="' + COLS[claves[j]][2] + '">' + COLS[claves[j]][0] + "</th>");
+    h.push("</tr></thead><tbody>");
+    for (i = 0; i < tope; i++) {
+      f = lista[i];
+      h.push("<tr>");
+      for (j = 0; j < claves.length; j++) {
+        c = COLS[claves[j]];
+        h.push('<td class="' + c[2] + '">' + c[1](f) + "</td>");
+      }
+      h.push("</tr>");
+    }
+    h.push("</tbody></table></div>");
+    if (tope < lista.length) h.push('<p class="nota">Se muestran ' + tope + " de " + lista.length + " tareas. Use los filtros para ver el resto.</p>");
+    return h.join("");
+  }
+  function porSaldo(a, b) {
+    return Math.abs(b.saldo) - Math.abs(a.saldo);
+  }
+
+  // ---- gráficos (SVG en línea, sin librerías)
+  function ejeX(dias, x, y) {
+    var h = [], paso = Math.max(1, Math.ceil(dias.length / 8)), i;
+    for (i = 0; i < dias.length; i += paso) h.push('<text x="' + x(i).toFixed(1) + '" y="' + y + '" text-anchor="middle">' + corta(dias[i]) + "</text>");
+    return h.join("");
+  }
+  function indiceHoy() {
+    var i;
+    for (i = 0; i < D.dias.length; i++) {
+      if (D.dias[i] >= D.hoy) return i;
+    }
+    return -1;
+  }
+  function svgCurva(rows) {
+    var c = N.curvaS(D, rows), n = c.dias.length, W = 560, H = 230, ml = 34, mr = 14, mt = 14, mb = 30, max = Math.max(rows.length, 1);
+    function x(i) { return ml + (n > 1 ? i * (W - ml - mr) / (n - 1) : 0); }
+    function y(v) { return mt + (H - mt - mb) * (1 - v / max); }
+    function linea(vals, cls) {
+      var p = [], i;
+      for (i = 0; i < n; i++) p.push(x(i).toFixed(1) + "," + y(vals[i]).toFixed(1));
+      return '<polyline class="' + cls + '" points="' + p.join(" ") + '"/>';
+    }
+    var h = ['<svg viewBox="0 0 ' + W + " " + H + '" class="graf" role="img" aria-label="Curva S: tareas que deberían estar hechas frente a las hechas">'];
+    h.push('<line class="eje" x1="' + ml + '" y1="' + y(0) + '" x2="' + (W - mr) + '" y2="' + y(0) + '"/>');
+    h.push('<line class="eje" x1="' + ml + '" y1="' + y(max) + '" x2="' + (W - mr) + '" y2="' + y(max) + '"/>');
+    h.push('<text x="' + (ml - 4) + '" y="' + (y(max) + 4) + '" text-anchor="end">' + max + "</text>");
+    h.push('<text x="' + (ml - 4) + '" y="' + (y(0) + 4) + '" text-anchor="end">0</text>');
+    h.push(linea(c.plan, "plan"), linea(c.real, "real"));
+    var ih = indiceHoy();
+    if (ih >= 0) {
+      h.push('<line class="hoy" x1="' + x(ih).toFixed(1) + '" y1="' + mt + '" x2="' + x(ih).toFixed(1) + '" y2="' + y(0) + '"/>');
+      h.push('<text x="' + x(ih).toFixed(1) + '" y="' + (mt - 3) + '" text-anchor="middle">Hoy</text>');
+    }
+    h.push(ejeX(c.dias, x, H - 10));
+    h.push('<text x="' + (ml + 6) + '" y="' + (mt + 12) + '">Gris: deberían estar hechas · Verde: hechas</text>');
+    return h.join("") + "</svg>";
+  }
+  function svgCarga(rows) {
+    var carga = N.cargaPorDia(D, rows), n = carga.length, W = 560, H = 230, ml = 34, mr = 14, mt = 14, mb = 30, max = Math.max.apply(null, carga.concat([1]));
+    var ancho = (W - ml - mr) / Math.max(n, 1), ih = indiceHoy(), h = [], i, alto;
+    h.push('<svg viewBox="0 0 ' + W + " " + H + '" class="graf" role="img" aria-label="Tareas abiertas en curso cada día hábil">');
+    h.push('<line class="eje" x1="' + ml + '" y1="' + (H - mb) + '" x2="' + (W - mr) + '" y2="' + (H - mb) + '"/>');
+    h.push('<text x="' + (ml - 4) + '" y="' + (mt + 4) + '" text-anchor="end">' + max + "</text>");
+    h.push('<text x="' + (ml - 4) + '" y="' + (H - mb + 4) + '" text-anchor="end">0</text>');
+    for (i = 0; i < n; i++) {
+      alto = (H - mt - mb) * carga[i] / max;
+      h.push('<rect class="barra' + (i === ih ? " dia-hoy" : "") + '" x="' + (ml + i * ancho + 2).toFixed(1) + '" y="' + (H - mb - alto).toFixed(1) +
+        '" width="' + Math.max(ancho - 4, 1).toFixed(1) + '" height="' + alto.toFixed(1) + '"><title>' + corta(D.dias[i]) + ": " + carga[i] + " tareas</title></rect>");
+    }
+    h.push(ejeX(D.dias, function (k) { return ml + k * ancho + ancho / 2; }, H - 10));
+    return h.join("") + "</svg>";
+  }
+
+  // ---- paneles
+  function conteos(rows, clave) {
+    var o = Object.create(null), i, ks, j;
+    for (i = 0; i < rows.length; i++) {
+      ks = clave(rows[i]);
+      for (j = 0; j < ks.length; j++) o[ks[j]] = (o[ks[j]] || 0) + 1;
+    }
+    return o;
+  }
+  function fichas(dim, nombres, cuentas, clases) {
+    var h = ['<div class="fichas">'], i, k;
+    for (i = 0; i < nombres.length; i++) {
+      k = nombres[i];
+      h.push('<button type="button" class="ficha ' + (clases[k] || "") + '" data-dim="' + dim + '" data-val="' + esc(k) + '"><b>' + (cuentas[k] || 0) +
+        "</b><span>" + esc(k) + "</span></button>");
+    }
+    return h.join("") + "</div>";
+  }
+  function panelResumen(rows) {
+    if (!rows.length) return vacio();
+    var sit = conteos(rows, function (f) { return [N.situacion(f, D)]; });
+    var pri = conteos(rows, function (f) { return [f.prioridad]; });
+    var ag = conteos(rows, function (f) { return f.agentes.length ? f.agentes : [sinAgente]; });
+    var h = ["<h2>Situación de las tareas</h2>", fichas("situacion", SITS, sit, CLASE_SIT)];
+    h.push("<h2>Prioridad según la materialidad</h2>");
+    h.push('<p class="nota">' + (D.materialidad ? "Materialidad: " + pesos(D.materialidad) + ". Alta si el saldo llega a la materialidad, Media si llega al 5 % de ella, Baja por debajo." :
+      "Materialidad: [NO DISPONIBLE]. Sin ella las tareas quedan con prioridad Sin definir; corra el P1 y genere de nuevo el tablero.") + "</p>");
+    h.push(fichas("prioridad", PRIOS, pri, CLASE_PRIO));
+    h.push("<h2>Tareas por agente</h2>");
+    h.push('<p class="nota">Cada tarea puede tener más de un agente; «Sin agente» es trabajo del equipo sin un módulo de IA asignado.</p>');
+    h.push(fichas("agente", Object.keys(ag).sort(), ag, {}));
+    h.push('<div class="dos"><div><h2>Curva S: plan frente a lo hecho</h2>' + svgCurva(rows) + "</div>");
+    h.push("<div><h2>Tareas abiertas en curso cada día</h2>" + svgCarga(rows) + "</div></div>");
+    var prox = rows.filter(function (f) { return f.estado !== "Hecho"; }).sort(function (a, b) {
+      return a.limite < b.limite ? -1 : a.limite > b.limite ? 1 : porSaldo(a, b);
+    });
+    h.push("<h2>Próximos vencimientos</h2>");
+    h.push(prox.length ? tabla(prox, ["limite", "cuenta", "nombre", "tarea", "responsable", "situacion"], 8) : '<p class="nota">No quedan tareas abiertas.</p>');
+    return h.join("");
+  }
+  function panelCronograma(rows) {
+    if (!rows.length) return vacio();
+    var orden = rows.slice().sort(function (a, b) {
+      return a.limite < b.limite ? -1 : a.limite > b.limite ? 1 : porSaldo(a, b);
+    });
+    var h = ['<p class="nota">Tareas ordenadas por fecha límite. Un asterisco (*) marca una fecha cambiada a mano en el Excel.</p>',
+             '<div class="scroll"><table class="tabla"><thead><tr>'], claves = ["limite", "inicio", "cuenta", "nombre", "tarea", "responsable", "estado", "situacion"], i, j, f, previo = "", c, cuantas;
+    for (j = 0; j < claves.length; j++) h.push('<th class="' + COLS[claves[j]][2] + '">' + COLS[claves[j]][0] + "</th>");
+    h.push("</tr></thead><tbody>");
+    for (i = 0; i < orden.length; i++) {
+      f = orden[i];
+      if (f.limite !== previo) {
+        previo = f.limite;
+        cuantas = orden.filter(function (g) { return g.limite === f.limite; }).length;
+        h.push('<tr class="sep"><td colspan="' + claves.length + '">' + diaSem(f.limite) + " " + fecha(f.limite) + " · " + cuantas + (cuantas === 1 ? " tarea" : " tareas") + "</td></tr>");
+      }
+      h.push("<tr>");
+      for (j = 0; j < claves.length; j++) {
+        c = COLS[claves[j]];
+        h.push('<td class="' + c[2] + '">' + c[1](f) + "</td>");
+      }
+      h.push("</tr>");
+    }
+    return h.join("") + "</tbody></table></div>";
+  }
+  function panelResponsables(rows) {
+    if (!rows.length) return vacio();
+    var por = Object.create(null), orden = [], i, f, k, a, sob = N.sobrecarga(D, rows, D.umbral_sobrecarga);
+    for (i = 0; i < rows.length; i++) {
+      f = rows[i];
+      k = N.responsable(f);
+      if (!por[k]) {
+        por[k] = { n: 0, pend: 0, curso: 0, hechas: 0, venc: 0, asignado: !!f.responsable };
+        orden.push(k);
+      }
+      a = por[k];
+      a.n++;
+      if (f.estado === "Hecho") a.hechas++;
+      else if (f.estado === "En curso") a.curso++;
+      else a.pend++;
+      if (N.situacion(f, D) === "Vencida") a.venc++;
+    }
+    orden.sort(function (x, y) {
+      if (por[x].asignado !== por[y].asignado) return por[x].asignado ? -1 : 1;
+      return x < y ? -1 : x > y ? 1 : 0;
+    });
+    var h = ['<p class="nota">Haga clic en una fila para filtrar todo el dashboard por esa persona. «(sugerido)» es el cargo que el método propone mientras no haya una persona asignada en el Excel. Sobrecarga: días con ' +
+      D.umbral_sobrecarga + " o más tareas abiertas a la vez.</p>",
+      '<div class="scroll"><table class="tabla"><thead><tr><th>Responsable</th><th class="num">Tareas</th><th class="num">Pendientes</th><th class="num">En curso</th>' +
+      '<th class="num">Hechas</th><th class="num">Vencidas</th><th class="num">% avance</th><th>Sobrecarga</th></tr></thead><tbody>'];
+    var t = { n: 0, pend: 0, curso: 0, hechas: 0, venc: 0 }, dias, texto;
+    for (i = 0; i < orden.length; i++) {
+      k = orden[i];
+      a = por[k];
+      t.n += a.n; t.pend += a.pend; t.curso += a.curso; t.hechas += a.hechas; t.venc += a.venc;
+      dias = sob[k];
+      texto = dias ? dias.length + (dias.length === 1 ? " día" : " días") + " (" + corta(dias[0]) + " a " + corta(dias[dias.length - 1]) + ")" : "-";
+      h.push('<tr data-dim="responsable" data-val="' + esc(k) + '"><td>' + (a.asignado ? esc(k) : '<span class="tenue">' + esc(k) + "</span>") + '</td><td class="num">' + a.n +
+        '</td><td class="num">' + a.pend + '</td><td class="num">' + a.curso + '</td><td class="num">' + a.hechas + '</td><td class="num' + (a.venc ? " s-vencida" : "") + '">' + a.venc +
+        '</td><td class="num">' + Math.round(100 * a.hechas / a.n) + " %</td><td" + (dias ? ' class="s-pronto"' : "") + ">" + texto + "</td></tr>");
+    }
+    h.push('</tbody><tfoot><tr><td>Total</td><td class="num">' + t.n + '</td><td class="num">' + t.pend + '</td><td class="num">' + t.curso + '</td><td class="num">' + t.hechas +
+      '</td><td class="num">' + t.venc + '</td><td class="num">' + Math.round(100 * t.hechas / t.n) + " %</td><td></td></tr></tfoot></table></div>");
+    return h.join("");
+  }
+  function panelCuentas(rows) {
+    if (!rows.length) return vacio();
+    var por = Object.create(null), orden = [], i, f, a, h = ["<h2>Por grupo del plan de cuentas</h2>",
+      '<p class="nota">Haga clic en un grupo para filtrar. Las clases 1 a 3 tienen una tarea por cuenta; las clases 4 a 7, una por grupo.</p>',
+      '<div class="scroll"><table class="tabla"><thead><tr><th>Grupo</th><th>Nombre</th><th class="num">Tareas</th><th class="num">Hechas</th><th class="num">Saldo neto</th></tr></thead><tbody>'];
+    for (i = 0; i < rows.length; i++) {
+      f = rows[i];
+      if (!por[f.grupo]) {
+        por[f.grupo] = { nombre: f.nombre_grupo, n: 0, hechas: 0, saldo: 0 };
+        orden.push(f.grupo);
+      }
+      a = por[f.grupo];
+      a.n++;
+      a.saldo += f.saldo;
+      if (f.estado === "Hecho") a.hechas++;
+    }
+    orden.sort();
+    for (i = 0; i < orden.length; i++) {
+      a = por[orden[i]];
+      h.push('<tr data-dim="grupo" data-val="' + esc(orden[i]) + '"><td>' + esc(orden[i]) + "</td><td>" + esc(a.nombre) + '</td><td class="num">' + a.n + '</td><td class="num">' + a.hechas +
+        '</td><td class="num">' + pesos(a.saldo) + "</td></tr>");
+    }
+    h.push("</tbody></table></div><h2>Detalle de las tareas</h2>");
+    h.push(tabla(rows, ["cuenta", "nombre", "saldo", "prioridad", "tarea", "agente", "cargo", "responsable", "inicio", "limite", "estado", "situacion", "nota"]));
+    return h.join("");
+  }
+  function seccionRiesgo(titulo, lista, claves, nota) {
+    return "<h2>" + esc(titulo) + " (" + lista.length + ")</h2>" + (nota ? '<p class="nota">' + nota + "</p>" : "") +
+      (lista.length ? tabla(lista, claves, 15) : '<p class="nota">Ninguna.</p>');
+  }
+  function panelRiesgos(rows) {
+    if (!rows.length) return vacio();
+    var abiertas = rows.filter(function (f) { return f.estado !== "Hecho"; }), claves = ["cuenta", "nombre", "saldo", "prioridad", "tarea", "responsable", "limite"];
+    var venc = abiertas.filter(function (f) { return N.situacion(f, D) === "Vencida"; }).sort(porSaldo);
+    var pronto = abiertas.filter(function (f) { return N.situacion(f, D) === "Vence pronto"; }).sort(porSaldo);
+    var sinResp = abiertas.filter(function (f) { return f.prioridad === "Alta" && !f.responsable; }).sort(porSaldo);
+    var manual = rows.filter(function (f) { return f.fecha_manual || f.fuera_ventana; });
+    var sob = N.sobrecarga(D, rows, D.umbral_sobrecarga), ks = Object.keys(sob).sort(), i, h = [];
+    h.push(seccionRiesgo("Tareas vencidas", venc, claves, "Pasó su fecha límite y no están hechas. Se ordenan por saldo, de mayor a menor."));
+    h.push(seccionRiesgo("Vencen en los próximos 3 días hábiles", pronto, claves, ""));
+    h.push(seccionRiesgo("Prioridad Alta sin responsable", sinResp, claves, "Son las tareas de mayor saldo; asigne una persona en la columna Responsable del Excel."));
+    h.push("<h2>Sobrecarga de responsables (" + ks.length + ")</h2>");
+    if (ks.length) {
+      h.push('<div class="scroll"><table class="tabla"><thead><tr><th>Responsable</th><th class="num">Días con sobrecarga</th><th>Desde</th><th>Hasta</th></tr></thead><tbody>');
+      for (i = 0; i < ks.length; i++) {
+        h.push("<tr><td>" + esc(ks[i]) + '</td><td class="num">' + sob[ks[i]].length + "</td><td>" + fecha(sob[ks[i]][0]) + "</td><td>" + fecha(sob[ks[i]][sob[ks[i]].length - 1]) + "</td></tr>");
+      }
+      h.push("</tbody></table></div>");
+    } else {
+      h.push('<p class="nota">Ningún responsable llega a ' + D.umbral_sobrecarga + " tareas abiertas a la vez.</p>");
+    }
+    h.push(seccionRiesgo("Fechas cambiadas a mano o fuera de la ventana", manual, claves, "Revíselas: el programa las respeta, pero pueden dejar tareas sin tiempo suficiente."));
+    h.push("<h2>Control del balance</h2><p>" + (D.control.cuadra ? "El balance cuadra." : "El balance no cuadra: diferencia de " + pesos(D.control.diferencia) + ".") + "</p>");
+    h.push("<h2>Avisos del armado (" + D.avisos.length + ")</h2>");
+    if (D.avisos.length) {
+      h.push('<div class="scroll"><table class="tabla"><thead><tr><th>Aviso</th><th>Qué pasó</th></tr></thead><tbody>');
+      for (i = 0; i < D.avisos.length; i++) h.push("<tr><td>" + esc(D.avisos[i].codigo) + "</td><td>" + esc(D.avisos[i].mensaje) + "</td></tr>");
+      h.push("</tbody></table></div>");
+    } else {
+      h.push('<p class="nota">Sin avisos.</p>');
+    }
+    return h.join("");
+  }
+  function panelGantt(rows) {
+    if (!rows.length) return vacio();
+    var orden = rows.slice().sort(function (a, b) {
+      return a.inicio < b.inicio ? -1 : a.inicio > b.inicio ? 1 : a.limite < b.limite ? -1 : a.limite > b.limite ? 1 : a.cuenta < b.cuenta ? -1 : 1;
+    });
+    var h = ['<p class="leyenda"><span><i style="background:#D9D9D9"></i>Pendiente</span><span><i style="background:#9DC3E6"></i>En curso</span><span><i style="background:#A9D08E"></i>Hecha</span>' +
+      '<span><i style="background:#FF7C80"></i>Vencida</span><span>La letra es la prioridad: A, M o B</span></p>',
+      '<div class="scroll"><table class="gantt"><thead><tr><th>Cuenta</th><th>Tarea</th><th>Responsable</th>'], i, j, f, cls, ini;
+    for (j = 0; j < D.dias.length; j++) {
+      h.push('<th class="dia' + (D.dias[j] === D.hoy ? " hoy" : "") + '">' + corta(D.dias[j]) + "<br>" + diaSem(D.dias[j]) + "</th>");
+    }
+    h.push("</tr></thead><tbody>");
+    for (i = 0; i < orden.length; i++) {
+      f = orden[i];
+      cls = f.estado === "Hecho" ? "b-hecha" : N.situacion(f, D) === "Vencida" ? "b-vencida" : f.estado === "En curso" ? "b-curso" : "b-pend";
+      h.push('<tr><td class="cuenta">' + esc(f.cuenta) + '</td><td class="tarea" title="' + esc(f.tarea) + '">' + esc(f.tarea) + '</td><td class="quien">' +
+        esc(f.responsable || f.cargo + " (sugerido)") + "</td>");
+      ini = true;
+      for (j = 0; j < D.dias.length; j++) {
+        if (f.inicio <= D.dias[j] && D.dias[j] <= f.limite) {
+          h.push('<td class="' + cls + '">' + (ini ? (f.prioridad === "Alta" ? "A" : f.prioridad === "Media" ? "M" : f.prioridad === "Baja" ? "B" : "-") : "") + "</td>");
+          ini = false;
+        } else {
+          h.push("<td></td>");
+        }
+      }
+      h.push("</tr>");
+    }
+    return h.join("") + "</tbody></table></div>";
+  }
+
+  // ---- pintado general
+  function pintar() {
+    var rows = D.filas.filter(cumple), ind = N.indicadores(D, rows), i, k, chips = [], partes = ["Todas las tareas"], paneles, nombres;
+    poner('[data-kpi="avance"]', Math.round(ind.avance * 100) + " %");
+    poner('[data-kpi="hechas"]', ind.hechas + "/" + ind.total);
+    poner('[data-kpi="vencidas"]', String(ind.vencidas));
+    poner('[data-kpi="vencen"]', String(ind.vencen_pronto));
+    poner('[data-kpi="alta_sin_responsable"]', String(ind.alta_sin_responsable));
+    poner('[data-kpi="dias_restantes"]', String(ind.dias_restantes));
+    poner('[data-kpi="saldo_alta"]', pesos(ind.saldo_alta));
+    nombres = ["total", "hechas", "en_curso", "pendientes", "vencidas"];
+    for (i = 0; i < nombres.length; i++) poner('[data-ind="' + nombres[i] + '"]', String(ind[nombres[i]]));
+    for (i = 0; i < ORDEN.length; i++) {
+      k = ORDEN[i];
+      if (filtros[k] === undefined) continue;
+      partes.push(ETIQ[k] + ": " + textoFiltro(k, filtros[k]));
+      chips.push('<span class="chip"><span>' + esc(ETIQ[k] + ": " + textoFiltro(k, filtros[k])) + '</span><button type="button" data-quitar="' + k +
+        '" aria-label="Quitar el filtro de ' + esc(ETIQ[k]) + '">×</button></span>');
+    }
+    document.getElementById("ruta").textContent = partes.join(" › ");
+    document.getElementById("chips").innerHTML = chips.join("");
+    document.getElementById("f-estado").value = filtros.estado || "";
+    document.getElementById("f-prioridad").value = filtros.prioridad || "";
+    document.getElementById("f-situacion").value = filtros.situacion || "";
+    paneles = { resumen: panelResumen, cronograma: panelCronograma, responsables: panelResponsables, cuentas: panelCuentas, riesgos: panelRiesgos, gantt: panelGantt };
+    for (k in paneles) {
+      document.getElementById("panel-" + k).innerHTML = paneles[k](rows);
+      document.getElementById("panel-" + k).className = "panel" + (k === pestana ? " activo" : "");
+    }
+    var botones = document.querySelectorAll("[data-tab]");
+    for (i = 0; i < botones.length; i++) botones[i].className = botones[i].getAttribute("data-tab") === pestana ? "activa" : "";
+  }
+
+  document.addEventListener("click", function (e) {
+    var el = e.target && e.target.closest ? e.target.closest("[data-tab],[data-dim],[data-quitar],#limpiar") : null, d, v;
+    if (!el) return;
+    if (el.hasAttribute("data-tab")) {
+      pestana = el.getAttribute("data-tab");
+    } else if (el.id === "limpiar") {
+      filtros = {};
+    } else if (el.hasAttribute("data-quitar")) {
+      delete filtros[el.getAttribute("data-quitar")];
+    } else {
+      d = el.getAttribute("data-dim");
+      v = el.getAttribute("data-val");
+      if (filtros[d] === v) delete filtros[d];
+      else filtros[d] = v;
+    }
+    pintar();
+  });
+  ["estado", "prioridad", "situacion"].forEach(function (k) {
+    document.getElementById("f-" + k).addEventListener("change", function () {
+      if (this.value) filtros[k] = this.value;
+      else delete filtros[k];
+      pintar();
+    });
+  });
+  pintar();
+})();
+</script>
+</body>
+</html>
