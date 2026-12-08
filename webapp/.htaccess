@@ -1,0 +1,44 @@
+# ERS Cierre Fiscal AI - Seguridad y routing
+
+Options -Indexes
+
+# Cabeceras de seguridad
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# Bloquear acceso directo a archivos sensibles
+<FilesMatch "\.(env|json|md|sql|log|sh|py)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Proteger carpetas de configuracion
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Bloquear config/ e includes/ directamente
+    RewriteRule ^config/   - [F,L]
+    RewriteRule ^includes/ - [F,L]
+    RewriteRule ^database/ - [F,L]
+    RewriteRule ^deploy/   - [F,L]
+
+    # Redirigir / a index.php
+    RewriteRule ^$ index.php [L]
+</IfModule>
+
+# PHP: sesiones seguras
+<IfModule mod_php.c>
+    php_flag session.cookie_httponly on
+    php_flag session.cookie_secure   on
+    php_flag session.use_strict_mode on
+</IfModule>
+
+# Comprimir respuestas
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css application/javascript
+</IfModule>
